@@ -53,15 +53,14 @@
 <body>
     <div class="box">
         <h2>takuku 官方下载</h2>
-        <p>正在自动匹配您的手机系统...</p>
-        <a id="btn" class="down-btn" href="">立即下载</a>
+        <p>正在为您匹配下载链接</p>
+        <a id="btn" class="down-btn" href="#">立即下载</a>
     </div>
     <div class="tip">
-        若未自动跳转，请点击按钮下载<br/>iPhone可右上角在Safari打开
+        iPhone用户：点击按钮后，如未跳转，请点击右上角「…」选择「在 Safari 中打开」
     </div>
 
 <script>
-// 已内置你的真实链接，无需修改
 const iosUrl = "https://apps.apple.com/cn/app/takuku/id6758988294";
 const androidUrl = "https://microdown.yyb.qq.com/o/simple.jsp?fromcase=70051&g_f=1182517&pkgname=com.yuan.takuku&scenevia=XQYFX";
 
@@ -69,9 +68,8 @@ let u = navigator.userAgent.toLowerCase();
 let isIos = /iphone|ipad|ipod/.test(u);
 let link = isIos ? iosUrl : androidUrl;
 
+// 直接设置按钮链接，去掉自动跳转，靠用户点击触发
 document.getElementById("btn").href = link;
-// 自动跳转
-setTimeout(()=>{window.location.href=link;},800);
 </script>
 </body>
 </html>
