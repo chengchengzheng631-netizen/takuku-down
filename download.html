@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>takuku 官方下载</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            min-height:100vh;
+            background:#f5f7fa;
+            font-family:微软雅黑,sans-serif;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+            text-align:center;
+        }
+        .box{
+            background:#fff;
+            border-radius:16px;
+            padding:40px 25px;
+            width:100%;
+            max-width:350px;
+            box-shadow:0 4px 20px #00000015;
+        }
+        h2{
+            color:#333;
+            margin-bottom:15px;
+        }
+        p{
+            color:#666;
+            margin-bottom:30px;
+        }
+        .down-btn{
+            display:block;
+            background:#4096ff;
+            color:#fff;
+            text-decoration:none;
+            padding:15px;
+            border-radius:10px;
+            font-size:18px;
+            font-weight:bold;
+        }
+        .tip{
+            margin-top:25px;
+            font-size:13px;
+            color:#999;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>takuku 官方下载</h2>
+        <p>正在自动匹配您的手机系统...</p>
+        <a id="btn" class="down-btn" href="">立即下载</a>
+    </div>
+    <div class="tip">
+        若未自动跳转，请点击按钮下载<br/>iPhone可右上角在Safari打开
+    </div>
+
+<script>
+// 已内置你的真实链接，无需修改
+const iosUrl = "https://apps.apple.com/cn/app/takuku/id6758988294";
+const androidUrl = "https://microdown.yyb.qq.com/o/simple.jsp?fromcase=70051&g_f=1182517&pkgname=com.yuan.takuku&scenevia=XQYFX";
+
+let u = navigator.userAgent.toLowerCase();
+let isIos = /iphone|ipad|ipod/.test(u);
+let link = isIos ? iosUrl : androidUrl;
+
+document.getElementById("btn").href = link;
+// 自动跳转
+setTimeout(()=>{window.location.href=link;},800);
+</script>
+</body>
+</html>
